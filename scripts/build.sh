@@ -2,7 +2,7 @@
 
 set -e
 
-cd $(dirname $(dirname $0))
+cd "$(dirname "$(dirname "$0")")"
 
 CONFIG="$1"
 
@@ -41,4 +41,4 @@ cat << EOF > "build/$WORLD/archipelago.json"
 EOF
 
 # Create .apworld
-(cd build && zip --recurse-paths "../output/$WORLD.apworld" "$WORLD" --exclude \*__pycache__\*)
+(cd build && zip --recurse-paths "$WORLD.apworld" "$WORLD" --exclude \*__pycache__\*)
