@@ -18,7 +18,7 @@ jobs:
       - run: ./scripts/build.sh platformer
       - uses: actions/upload-artifact@v7.0.1
         with:
-          path: output/*.apworld
+          path: build/*.apworld
           archive: false
           if-no-files-found: error
       - name: Install archipelago
@@ -37,7 +37,7 @@ jobs:
 
           echo "ARCHIPELAGO_USER_PATH=$HOME/.local/share/Archipelago" >> "$GITHUB_ENV"
       - name: Install apworld
-        run: cp output/*.apworld ~/.local/share/Archipelago/worlds/
+        run: cp build/*.apworld $ARCHIPELAGO_USER_PATH/worlds/
       - name: Generate template
         run: archipelago 'Generate Template Options' -- --skip_open_folder
       - uses: actions/upload-artifact@v7.0.1
